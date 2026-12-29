@@ -17,6 +17,7 @@
 {
     self = [super initWithFrame:frame];
     if (self) {
+        self.clipsToBounds = YES;
         _rightAlignment = YES;
         // Initialization code here.
         m_pathArray = [[NSMutableArray alloc] init];
@@ -35,6 +36,7 @@
 -(instancetype)initWithCoder:(NSCoder *)decoder{
     self = [super initWithCoder:decoder];
     if (self) {
+        self.clipsToBounds = YES;
         _rightAlignment = YES;
         // Initialization code here.
         m_pathArray = [[NSMutableArray alloc] init];

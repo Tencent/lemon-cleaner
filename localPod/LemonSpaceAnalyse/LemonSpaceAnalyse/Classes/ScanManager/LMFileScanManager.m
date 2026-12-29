@@ -32,7 +32,7 @@
 @property(nonatomic, strong) dispatch_group_t scanGroup;
 @property(nonatomic, strong) dispatch_queue_t concurrentQueue;
 @property(nonatomic, strong) NSTimer *time;
-@property(nonatomic, strong) NSString *searchPath;
+@property(atomic, strong) NSString *searchPath;
 @property(nonatomic, assign) long long maxConcurrentCount;
 
 @property(nonatomic, assign) long long usedDiskSize;
@@ -228,9 +228,7 @@
         if ([strongDelegate respondsToSelector:@selector(progressRate:progressStr:)]) {
             [strongDelegate progressRate:1 progressStr:path];
         }
-        pthread_mutex_destroy(&self->lock);
-        pthread_cond_destroy(&self->loopCondition);
-        
+
         if ([self.delegate respondsToSelector:@selector(progressRate:progressStr:)]) {
             [self.delegate progressRate:1 progressStr:self.searchPath];
         }
